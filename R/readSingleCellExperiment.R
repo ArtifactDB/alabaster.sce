@@ -35,7 +35,6 @@
 #' readObject(tmp)
 #'
 #' @export
-#' @aliases loadSingleCellExperiment
 #' @importFrom alabaster.se readRangedSummarizedExperiment loadSummarizedExperiment
 #' @import SingleCellExperiment alabaster.base 
 #' @importFrom jsonlite fromJSON
@@ -67,50 +66,6 @@ readSingleCellExperiment <- function(path, metadata, ...) {
 
     info <- metadata$single_cell_experiment
     main.nm <- info$main_experiment_name
-    if (!is.null(main.nm)) {
-        mainExpName(se) <- main.nm
-    }
-
-    se
-}
-
-##################################
-######### OLD STUFF HERE #########
-##################################
-
-#' @export
-loadSingleCellExperiment <- function(exp.info, project, ...) {
-    .Deprecated(old = "loadSingleCellExperiment", new = "readSingleCellExperiment")
-    se <- loadSummarizedExperiment(exp.info, project, ...)
-    se <- as(se, "SingleCellExperiment")
-
-    all.reds <- exp.info$single_cell_experiment$reduced_dimensions
-    if (length(all.reds)) {
-        red.names <- character(length(all.reds))
-        for (i in seq_along(all.reds)) {
-            red.info <- all.reds[[i]]
-            red.exp.info <- acquireMetadata(project, path=red.info$resource$path)
-            all.reds[[i]] <- .loadObject(red.exp.info, project=project)
-            red.names[i] <- red.info$name
-        }
-        names(all.reds) <- red.names
-        reducedDims(se) <- all.reds
-    }
-
-    all.alts <- exp.info$single_cell_experiment$alternative_experiments
-    if (length(all.alts)) {
-        alt.names <- character(length(all.alts))
-        for (i in seq_along(all.alts)) {
-            alt.info <- all.alts[[i]]
-            alt.exp.info <- acquireMetadata(project, path=alt.info$resource$path)
-            all.alts[[i]] <- .loadObject(alt.exp.info, project=project)
-            alt.names[i] <- alt.info$name
-        }
-        names(all.alts) <- alt.names
-        altExps(se) <- all.alts
-    }
-
-    main.nm <- exp.info$single_cell_experiment$main_experiment_name
     if (!is.null(main.nm)) {
         mainExpName(se) <- main.nm
     }

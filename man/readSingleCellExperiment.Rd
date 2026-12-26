@@ -2,7 +2,6 @@
 % Please edit documentation in R/readSingleCellExperiment.R
 \name{readSingleCellExperiment}
 \alias{readSingleCellExperiment}
-\alias{loadSingleCellExperiment}
 \title{Read a SingleCellExperiment from disk}
 \usage{
 readSingleCellExperiment(path, metadata, ...)
